@@ -1,0 +1,1126 @@
+/* =========== Google Fonts ============ */
+@import url("https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap");
+
+/* =============== Globals ============== */
+* {
+  font-family: "Ubuntu", sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --blue: #191970;
+  --white: #fff;
+  --gray: #555;
+  --black1: #222;
+  --black2: #999;
+  --orange : #ff6500;
+  --yellow: #fff44f;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: auto;
+}
+img {
+	position: relative;
+	width: 33px;
+	height: 40px;
+	max-height: 100%;
+	max-width: 100%;
+	margin-top: 12px;
+}
+
+.container {
+  position: relative;
+  width: 100%;
+}
+
+/* =============== Navigation ================ */
+.navigation {
+  position: fixed;
+  width: 300px;
+  height: 100%;
+  background: var(--blue);
+  border-left: 10px solid var(--blue);
+  transition: 0.5s;
+  overflow: hidden;
+}
+.navigation.active {
+  width: 80px;
+}
+
+.navigation ul {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.navigation ul li {
+  position: relative;
+  width: 100%;
+  list-style: none;
+  border-top-left-radius: 30px;
+  border-bottom-left-radius: 30px;
+}
+
+.navigation ul li:hover {
+  background-color: var(--white);
+}
+
+.navigation ul li a: hover {
+	background-color: var(--white);
+}
+/*supaya stay warna putih*/
+
+.navigation ul li.active {
+	background-color: var(--white);
+}
+
+.navigation ul li.active a {
+	color: var(--blue);
+}
+
+.navigation ul li:nth-child(1) {
+  margin-bottom: 40px;
+  pointer-events: none;
+}
+
+.navigation ul li a {
+  position: relative;
+  display: block;
+  width: 100%;
+  display: flex;
+  text-decoration: none;
+  color: var(--white);
+}
+.navigation ul li:hover a,
+.navigation ul li.hovered a {
+  color: var(--blue);
+}
+
+.navigation ul li a .icon {
+  position: relative;
+  display: block;
+  min-width: 60px;
+  height: 60px;
+  line-height: 75px;
+  text-align: center;
+}
+.navigation ul li a .icon ion-icon {
+  font-size: 1.75rem;
+}
+
+.navigation ul li a .title {
+  position: relative;
+  display: block;
+  padding: 0 10px;
+  height: 60px;
+  line-height: 60px;
+  text-align: start;
+  white-space: nowrap;
+}
+
+/* --------- curve outside ---------- */
+.navigation ul li:hover a::before,
+.navigation ul li.active a::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -50px;
+  width: 50px;
+  height: 50px;
+  background-color: transparent;
+  border-radius: 50%;
+  box-shadow: 35px 35px 0 10px var(--white);
+  pointer-events: none;
+}
+
+.navigation ul li:hover a::after,
+.navigation ul li.active a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -50px;
+  width: 50px;
+  height: 50px;
+  background-color: transparent;
+  border-radius: 50%;
+  box-shadow: 35px -35px 0 10px var(--white);
+  pointer-events: none;
+}
+/* ===================== Halaman Selamat Datang ===================== */
+.landing {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh; /* Full height */
+    text-align: center;
+    background: var(--white);
+    padding: 20px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* Animasi fade-in */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.landing h1 {
+    font-size: 2.8rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #007bff;
+    position: relative;
+    display: inline-block;
+}
+
+/* Animasi typing untuk judul */
+.landing h1::after {
+    content: "|";
+    display: inline-block;
+    animation: typing 1.2s steps(2, end) infinite;
+}
+
+@keyframes typing {
+    50% {
+        opacity: 0;
+    }
+}
+
+.landing p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    color: #666;
+}
+
+/* ===================== Main ===================== */
+.main {
+  position: absolute;
+  width: calc(100% - 300px);
+  left: 300px;
+  min-height: 100vh;
+  background: var(--white);
+  transition: 0.5s;
+}
+.main.active {
+  width: calc(100% - 80px);
+  left: 80px;
+}
+
+.topbar {
+  width: 100%;
+  height: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px;
+}
+
+.toggle {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2.5rem;
+  cursor: pointer;
+}
+
+.search {
+  position: relative;
+  width: 400px;
+  margin: 0 10px;
+}
+
+.search label {
+  position: relative;
+  width: 100%;
+}
+
+.search label input {
+  width: 100%;
+  height: 40px;
+  border-radius: 40px;
+  padding: 5px 20px;
+  padding-left: 35px;
+  font-size: 18px;
+  outline: none;
+  border: 1px solid var(--black2);
+}
+
+.search label ion-icon {
+  position: absolute;
+  top: 0;
+  left: 10px;
+  font-size: 1.2rem;
+}
+
+/* ======================= Cards ====================== */
+.cardBox {
+  position: relative;
+  width: 100%;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  overflow-x: auto; /* Untuk berjaga-jaga jika layar terlalu kecil */
+}
+
+.cardBox .card {
+  background: var(--white);
+  padding: 25px 20px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: 0.3s ease;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  border: 1px solid #eee;
+  min-width: 180px; /* Supaya tetap terbaca di layar kecil */
+}
+
+.cardBox .card .numbers {
+  font-weight: 600;
+  font-size: 2.2rem;
+  color: var(--blue);
+}
+
+.cardBox .card .cardName {
+  color: var(--black2);
+  font-size: 1rem;
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+.cardBox .card .iconBx {
+  font-size: 2.8rem;
+  color: var(--black2);
+  align-self: flex-end;
+  margin-top: 10px;
+}
+
+.cardBox .card:hover {
+  background: var(--blue);
+  transform: translateY(-4px);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+}
+
+.cardBox .card:hover .numbers,
+.cardBox .card:hover .cardName,
+.cardBox .card:hover .iconBx {
+  color: var(--white);
+}
+
+
+/* Responsive tweak untuk layar kecil */
+@media (max-width: 768px) {
+  .cardBox {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+}
+
+
+/* ================== Tabel Usulan User ============== */
+.details {
+  position: relative;
+  width: 100%;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-gap: 30px;
+  /* margin-top: 10px; */
+}
+.details .cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.cardHeader h2 {
+  font-weight: 600;
+  color: var(--blue);
+}
+.cardHeader .btn {
+  position: relative;
+  padding: 5px 10px;
+  background: var(--blue);
+  text-decoration: none;
+  color: var(--white);
+  border-radius: 6px;
+}
+.details .recentOrders {
+  position: relative;
+  display: grid;
+  min-height: 400px;
+  min-width: 920px;
+  font-size: 14px;
+  background: var(--white);
+  padding: 20px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+.details .recentOrders table {
+  /*width: 100%;*/
+  border-collapse: collapse;
+  table-layout: auto; /* Mengatur ukuran kolom agar lebih proporsional */
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.details .recentOrders table thead {
+  background: var(--blue);
+  color: var(--white);
+  text-align: left;
+}
+
+.details .recentOrders table th,
+.details .recentOrders table td {
+  padding: 14px; 
+  text-align: left; 
+  vertical-align: middle;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  word-wrap: break-word;  /* Memastikan teks panjang turun ke bawah */
+  white-space: normal;  /* Mengizinkan teks turun ke baris berikutnya */
+}
+
+.details .recentOrders table thead tr th {
+  font-weight: bold;
+}
+
+.details .recentOrders table tbody tr {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.details .recentOrders table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.details .recentOrders table tbody tr:hover {
+  background: rgba(0, 123, 255, 0.1);
+  color: var(--black1);
+}
+
+/* Menyesuaikan lebar kolom agar lebih rapi */
+.details .recentKelola table tr td:nth-child(1) { width: 5%; }
+.details .recentKelola table tr td:nth-child(2) { width: 15%; } 
+.details .recentKelola table tr td:nth-child(3) { width: 15%; }
+.details .recentKelola table tr td:nth-child(4) { width: 15%; }
+.details .recentKelola table tr td:nth-child(5) { width: 10%; }
+.details .recentKelola table tr td:nth-child(6) { width: 10%; text-align: center; }
+.details .recentKelola table tr td:nth-child(7) { width: 10%; text-align: center; }
+.details .recentKelola table tr td:nth-child(8) { width: 15%; text-align: center;} 
+.details .recentKelola table tr td:nth-child(9) { width: 10%; text-align: center; }
+
+
+.status {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--white);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+  white-space: nowrap;
+}
+
+.status.disetujui {
+  background: #8de02c;
+}
+
+.status.belumditugaskan {
+  background: #e9b10a;
+}
+
+.status.dikerjakan {
+  background: #0080ff;
+}
+
+.status.ditolak {
+  background: #f00;
+}
+
+.btn-approve, .btn-reject {
+        font-size: 32px;
+        padding: px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+.btn-edit {
+        font-size: 32px;
+        padding: px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        cursor: pointer;
+}
+
+.btn-delete {
+        font-size: 32px;
+        padding: px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        cursor: pointer;
+}
+
+.btn-approve {
+        color: green;
+    }
+
+.btn-reject {
+        color: red;
+    }
+
+.btn-edit {
+        color: blue;
+    }
+	
+.btn-delete {
+        color: red;
+    }
+
+.btn-approve:hover {
+        background-color: rgba(0, 128, 0, 0.1);
+    }
+
+.btn-reject:hover {
+        background-color: rgba(255, 0, 0, 0.1);
+    }
+	
+	/* Style modal */
+.modal {
+  display: none; /* Default tersembunyi */
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.4); /* latar belakang gelap */
+}
+
+/* Konten modal */
+.modal-content {
+  background-color: #fff;
+  margin: 10% auto;
+  padding: 20px;
+  border-radius: 10px;
+  width: 40%;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Tombol close (X) */
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* ================== Tabel Kelola ============== */
+.details .recentKelola {
+  position: relative;
+  display: grid;
+  min-height: 400px;
+  min-width: 920px;
+  font-size: 14px;
+  background: var(--white);
+  padding: 20px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+.details .recentKelola table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto; /* Mengatur ukuran kolom agar lebih proporsional */
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.details .recentKelola table thead {
+  background: var(--blue);
+  color: var(--white);
+  text-align: left;
+}
+
+.details .recentKelola table th,
+.details .recentKelola table td {
+  padding: 14px; 
+  text-align: left; 
+  vertical-align: middle;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  word-wrap: break-word;  /* Memastikan teks panjang turun ke bawah */
+  white-space: normal;  /* Mengizinkan teks turun ke baris berikutnya */
+}
+
+.details .recentKelola table thead tr th {
+  font-weight: bold;
+}
+
+.details .recentKelola table tbody tr {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.details .recentKelola table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.details .recentKelola table tbody tr:hover {
+  background: rgba(0, 123, 255, 0.1);
+  color: var(--black1);
+}
+
+/* Menyesuaikan lebar kolom agar lebih rapi */
+.details .recentKelola table tr td:nth-child(1) { width: 5%; }
+.details .recentKelola table tr td:nth-child(2) { width: 15%; } 
+.details .recentKelola table tr td:nth-child(3) { width: 15%; }
+.details .recentKelola table tr td:nth-child(4) { width: 15%; }
+.details .recentKelola table tr td:nth-child(5) { width: 10%; }
+.details .recentKelola table tr td:nth-child(6) { width: 10%; text-align: center; }
+.details .recentKelola table tr td:nth-child(7) { width: 10%; text-align: center; }
+.details .recentKelola table tr td:nth-child(8) { width: 15%; } 
+.details .recentKelola table tr td:nth-child(9) { width: 10%; text-align: center; }
+
+.status {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--white);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+  white-space: nowrap;
+}
+
+.status.disetujui {
+  background: #8de02c;
+}
+
+.status.belumditugaskan {
+  background: #e9b10a;
+}
+
+.status.dikerjakan {
+  background: #0080ff;
+}
+
+.status.ditolak {
+  background: #f00;
+}
+
+.btn-approve, .btn-reject {
+        font-size: 32px;
+        padding: px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+.btn-edit {
+        font-size: 32px;
+        padding: px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        cursor: pointer;
+}
+
+.btn-delete {
+        font-size: 32px;
+        padding: px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        cursor: pointer;
+}
+
+.btn-approve {
+        color: green;
+    }
+
+.btn-reject {
+        color: red;
+    }
+
+.btn-edit {
+        color: blue;
+    }
+	
+.btn-delete {
+        color: red;
+    }
+
+.btn-approve:hover {
+        background-color: rgba(0, 128, 0, 0.1);
+    }
+
+.btn-reject:hover {
+        background-color: rgba(255, 0, 0, 0.1);
+    }
+
+/* ====================== Form Usulan ========================== */
+.form-usulan {
+  position: relative;
+  width: 100%;
+  padding: 20px;
+  /* margin-top: 10px; */
+}
+
+.form-usulan .recentForm {
+  position: relative;
+  display: grid;
+  min-height: 600px;
+  background: var(--white);
+  padding: 20px;
+  box-shadow: 0 7px 25px rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+}
+
+.form-usulan .cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: var(--black1);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--gray);
+    border-radius: 5px;
+    font-size: 16px;
+    transition: border 0.3s;
+}
+
+.form-group input:focus {
+    border-color: var(--orange);
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--gray);
+    border-radius: 5px;
+    font-size: 16px;
+    transition: border 0.3s;
+    background-color: white;
+    appearance: none; /* Menghilangkan default dropdown style pada beberapa browser */
+    -webkit-appearance: none; 
+    -moz-appearance: none;
+}
+
+.form-group select:focus {
+    border-color: var(--orange);
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 10px;
+    background: var(--orange);
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.submit-btn:hover {
+    background: var(--yellow);
+}
+
+.form-group input[type="file"] {
+    border: none;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.form-group input[type="file"]::file-selector-button {
+    background: var(--blue);
+    color: var(--white);
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.form-group input[type="file"]::file-selector-button:hover {
+    background: var(--orange);
+}
+/* ================== Form SKP ============== */
+.details .formSKP {
+  position: relative;
+  display: grid;
+  min-height: 400px;
+  min-width: 920px;
+  background: var(--white);
+  padding: 20px;
+  box-shadow: 0 7px 25px rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+  overflow-x: auto;
+}
+/* ====================== Confirm Modul ========================== */
+#confirmModal {
+  background: white;
+  padding: 20px;
+  border: 1px solid #ccc;
+  position: fixed;
+  top: 30%;
+  left: 40%;
+  z-index: 1000;
+}
+
+/* ====================== Responsive Design ========================== */
+@media (max-width: 991px) {
+  .navigation {
+    left: -300px;
+  }
+  .navigation.active {
+    width: 300px;
+    left: 0;
+  }
+  .main {
+    width: 100%;
+    left: 0;
+  }
+  .main.active {
+    left: 300px;
+  }
+  .cardBox {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .details {
+    grid-template-columns: 1fr;
+  }
+  .recentOrders {
+    overflow-x: auto;
+  }
+
+}
+
+@media (max-width: 480px) {
+  .cardBox {
+    grid-template-columns: repeat(1, 1fr);
+  }
+  .cardHeader h2 {
+    font-size: 20px;
+  }
+  .user {
+    min-width: 40px;
+  }
+  .navigation {
+    width: 100%;
+    left: -100%;
+    z-index: 1000;
+  }
+  .navigation.active {
+    width: 100%;
+    left: 0;
+  }
+  .toggle {
+    z-index: 10001;
+  }
+  .main.active .toggle {
+    color: #fff;
+    position: fixed;
+    right: 0;
+    left: initial;
+  }
+  .details .recentOrders {
+	  overflow-x: auto;
+	  display: block;
+	  width: 100%;
+  }
+  .details .recentOrders table {
+	  min-width: 800px;
+	  width: 100%;
+	  table-layout: auto;
+  }
+}
+
+/* Modal background */
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.6); /* Background overlay */
+  transition: opacity 0.3s ease-in-out;
+}
+
+/* Modal content box */
+.modal-content {
+  background-color: #fff;
+  margin: 10% auto;
+  padding: 30px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 600px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.4s ease-in-out;
+  position: relative;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding-top: 50px; /* Extra padding to move content away from the top */
+}
+
+/* Animation for modal open */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  } 
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Close button */
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.2s ease-in-out;
+}
+
+.close:hover {
+  color: #e74c3c;
+}
+
+/* Heading */
+.modal-content h2 {
+  margin-top: 0;
+  color: #333;
+  font-size: 24px;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 10px;
+  margin-bottom: 20px; /* Added space below the heading */
+  text-align: center; /* Center the heading */
+}
+
+/* Detail texts */
+#modalDetail p {
+  margin: 10px 0;
+  font-size: 16px;
+  color: #444;
+}
+
+#modalDetail strong {
+  color: #2c3e50;
+}
+
+/* Dropdown and button styling */
+#aksi {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background-color: #f7f7f7;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+#aksi:focus {
+  border-color: #3498db;
+}
+
+/* Submit button */
+input[type="submit"] {
+  background-color: var(--orange);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  width: 200px; /* Set width for the button */
+}
+
+input[type="submit"]:hover {
+  background-color: var(--yellow);
+}
+
+/* Make label and input appear in a single row */
+.form-group-modal {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+/* Style for the labels */
+.form-group-modal label {
+  flex: 0 0 150px; /* Set fixed width for the label */
+  font-weight: bold;
+  color: #333;
+  margin-right: 15px;
+}
+
+/* Style for the span (input) */
+.form-group-modal .form-control {
+  flex: 1; /* Take up the remaining space */
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background-color: #f7f7f7;
+  font-size: 16px;
+  color: #444;
+  box-sizing: border-box;
+}
+
+/* Center the submit button */
+.form-group-modal:last-child {
+  display: flex;
+  justify-content: center; /* Center the last form group (button) */
+}
+
+/* Modal content adjustments */
+#modalDetail {
+  margin-top: 20px; /* Added space between content and the form */
+}
+
+/* ====================== Perhitungan SKP ========================== */
+ #modal-hasil-hitung {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+ .form-hitung {
+				background: #191970;
+                padding: 5px 25px 20px;
+                border-radius: 10px;
+                width: 90%;
+				max-width: 400px;
+                text-align: center;
+				margin-top: 100px;
+				transition: all 0.5s ease-in-out;
+				align-content: center;
+ }
+ 
+.form-hitung-1 {
+	            color: #fff;
+                display: block;
+                text-align: left;
+                margin: 10px 0 5px;
+                font-weight: bold;
+            }
+			
+.kotak-input {
+                width: 92%;
+                padding: 10px;
+                border: 1px solid;
+                border-radius: 5px;
+                margin-bottom: 10px;
+            }
+			
+.pilihan-input {
+	width: 97%;
+	padding: 10px;
+    border: 1px solid;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+			
+			
+.submit-button {
+                background-color: #FF6500;
+                color: white;
+                padding: 10px 15px;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                font-size: 16px;
+                width: 97%;
+				margin-top: 5px;
+               }
+
+.submit-button:hover {
+                background-color: #fff44f
+            }
+
+/* Kotak Output */
+.output {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 15px;
+    border-radius: 8px;
+    display: none;
+    border: 2px solid #ff8800;
+    box-shadow: 0px 4px 10px rgba(255, 136, 0, 0.5);
+    margin-top: 20px;
+}
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    cursor: pointer;
+}
